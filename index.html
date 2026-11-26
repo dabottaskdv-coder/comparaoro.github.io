@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comparaoro: precio del oro hoy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Instrument+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sober, trustworthy, like a bank's rate board; numbers first.
+   IDEA: the assayer's price board in a bullion shop window.
+   PICTURE: stacked gold ingots beside today's three best prices.
+   COLOUR and TYPE: deep oxblood band, white ground, gold accent; DM Serif Display + Instrument Sans.
+   LAYOUT: board band on top, tabbed comparison table, method, alerts, footer. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#141011);--ink:light-dark(#1d1716,#f3ece6);--mute:light-dark(#6b605c,#b8aca5);
+--line:light-dark(#ece4df,#2e2626);--band:light-dark(#4a1420,#2a0b12);--bandink:#fbf3ea;
+--gold:#c9a03c;--gold2:#e9cf86;--goldd:#8a6a1f;--card:light-dark(#faf6f2,#1d1718);--good:light-dark(#2f6b3a,#8fd19c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--band);color:var(--bandink)}
+nav{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between;padding:14px max(5vw,16px);max-width:1240px;margin:0 auto}
+.logo{font:24px/1 "DM Serif Display",serif;text-decoration:none;display:flex;gap:10px;align-items:center}
+.logo i{width:22px;height:14px;background:linear-gradient(160deg,var(--gold2),var(--gold) 55%,var(--goldd));clip-path:polygon(18% 0,82% 0,100% 100%,0 100%)}
+nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;list-style:none;margin:0;padding:0}
+nav ul a{text-decoration:none;opacity:.85;padding:10px 0;display:inline-block}nav ul a:hover{opacity:1;text-decoration:underline}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;padding-top:clamp(20px,3vw,40px)}
+h1{font:clamp(34px,5vw,52px)/1.05 "DM Serif Display",serif;margin:0 0 12px;text-wrap:balance;font-weight:400}
+h2{font:clamp(26px,3vw,34px)/1.1 "DM Serif Display",serif;margin:0 0 10px;font-weight:400;text-wrap:balance}
+.sub{color:color-mix(in srgb,var(--bandink) 80%,transparent);max-width:56ch;margin:0 0 22px}
+.board{display:grid;gap:10px}
+.tile{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;align-items:baseline;background:color-mix(in srgb,#fff 7%,transparent);border:1px solid color-mix(in srgb,var(--gold) 45%,transparent);border-radius:10px;padding:14px 16px;text-decoration:none}
+.tile:hover{border-color:var(--gold2)}
+.tile b{font-weight:600}.tile .p{font:clamp(24px,3vw,30px)/1 "DM Serif Display",serif;color:var(--gold2);white-space:nowrap;grid-row:span 2;align-self:center}
+.tile small{color:color-mix(in srgb,var(--bandink) 70%,transparent);font-size:14px}
+.pic{position:relative;aspect-ratio:5/4;width:100%}.pic svg{position:absolute;inset:0;width:100%;height:100%}
+.spot{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin-top:14px;color:color-mix(in srgb,var(--bandink) 75%,transparent)}
+.spot strong{color:var(--bandink);white-space:nowrap}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between;margin:18px 0 6px}
+.unit{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--card)}
+.unit button{font:600 15px "Instrument Sans",sans-serif;min-height:40px;padding:0 14px;border:0;border-radius:999px;background:none;color:var(--mute);cursor:pointer;white-space:nowrap}
+.unit button[aria-pressed=true]{background:var(--gold);color:#1d1716}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.tabs button{flex:none;font:600 16px "Instrument Sans",sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--band);color:var(--bandink);border-color:var(--band)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+table{width:100%;border-collapse:collapse;margin-top:8px}
+th{font-size:13px;color:var(--mute);font-weight:600;text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
+td{padding:14px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.rank{font:22px "DM Serif Display",serif;color:var(--mute);width:2.2em}
+tr.best .rank{color:var(--goldd)}tr.best td:nth-child(4){font-weight:700}
+.tag{display:inline-block;font-size:13px;font-weight:600;color:var(--good);margin-left:6px;white-space:nowrap}
+.note{display:block;font-size:13px;color:var(--mute)}
+.prem{display:flex;align-items:center;gap:10px;justify-content:flex-end}
+.bar{flex:1;max-width:120px;height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+.bar span{display:block;height:100%;background:linear-gradient(90deg,var(--gold2),var(--gold))}
+.go{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:8px;background:var(--gold);color:#1d1716;font-weight:700;text-decoration:none;white-space:nowrap}
+.go:hover{background:var(--gold2)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(20px,3vw,40px)}
+.card{background:var(--card);border-radius:12px;padding:22px}
+.card p,.card li{color:var(--mute)}.card ul{padding-left:1.1em;margin:0}
+form{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+input,select{font:16px "Instrument Sans",sans-serif;min-height:44px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);flex:1 1 180px}
+form button{min-height:44px;padding:0 18px;border-radius:8px;border:0;background:var(--line);color:var(--mute);font:700 16px "Instrument Sans",sans-serif}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+.err{color:#b3261e}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media(max-width:820px){.hero{grid-template-columns:1fr}.pic{aspect-ratio:16/7;order:-1;max-height:220px}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mute);font-size:13px}.stack td:empty{display:none}.stack .prem{justify-content:flex-start}.stack td.act{padding-inline-start:0}.stack td.act::before{display:none}.stack .go{width:100%}}
+@media(prefers-reduced-motion:no-preference){.shine{animation:sh 5s ease-in-out infinite}@keyframes sh{0%,70%{transform:translateX(-140%)}100%{transform:translateX(240%)}}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header>
+  <nav aria-label="Principal">
+    <a class="logo" href="#precios"><i></i>Comparaoro</a>
+    <ul><li><a href="#precios">Precios de hoy</a></li><li><a href="#metodo">Cómo comparamos</a></li><li><a href="#alertas">Alertas</a></li></ul>
+  </nav>
+  <div class="band wrap hero">
+    <div>
+      <h1>El oro físico más barato de hoy, tienda por tienda</h1>
+      <p class="sub">Comparamos cada día monedas y lingotes de oro de inversión en tiendas fiables que venden en España. Siempre ordenados por precio y nunca por quién paga.</p>
+      <div class="board" id="board" aria-live="polite"></div>
+      <div class="spot"><span>Oro al contado: <strong id="spot">…</strong> / oz · <strong id="spotg">…</strong> / g</span><span>Actualizado: <strong id="upd">…</strong></span></div>
+    </div>
+    <div class="pic" aria-hidden="true">
+      <svg viewBox="0 0 500 400">
+        <defs>
+          <linearGradient id="top" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6e2a4"/><stop offset=".6" stop-color="#d9b252"/><stop offset="1" stop-color="#b08528"/></linearGradient>
+          <linearGradient id="side" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b8892a"/><stop offset="1" stop-color="#7c5a16"/></linearGradient>
+          <linearGradient id="end" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#946c1e"/><stop offset="1" stop-color="#5f430e"/></linearGradient>
+          <linearGradient id="gl" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+          <g id="bar"><path d="M0 60 L40 0 H200 L240 60 Z" fill="url(#top)"/><path d="M0 60 H240 V96 H0 Z" fill="url(#side)"/><path d="M240 60 L200 0 V36 L240 96Z" fill="url(#end)" opacity=".0"/><path d="M58 16 H182 L196 44 H44 Z" fill="none" stroke="#a37a22" stroke-width="2" opacity=".55"/><text x="120" y="38" text-anchor="middle" font-family="Georgia,serif" font-size="14" fill="#8a6a1f" opacity=".8">999,9</text></g>
+          <clipPath id="clipb"><path d="M0 60 L40 0 H200 L240 60 V96 H0Z"/></clipPath>
+        </defs>
+        <ellipse cx="250" cy="372" rx="215" ry="18" fill="#000" opacity=".28"/>
+        <use href="#bar" x="20" y="262"/><use href="#bar" x="240" y="262"/>
+        <use href="#bar" x="130" y="168"/>
+        <g transform="translate(130 168)" clip-path="url(#clipb)"><rect class="shine" x="0" y="-10" width="70" height="120" fill="url(#gl)" transform="skewX(-20)"/></g>
+        <circle cx="400" cy="120" r="54" fill="url(#top)"/><circle cx="400" cy="120" r="44" fill="none" stroke="#a37a22" stroke-width="2" opacity=".6"/>
+        <circle cx="400" cy="120" r="54" fill="none" stroke="#7c5a16" stroke-width="3"/>
+        <text x="400" y="127" text-anchor="middle" font-family="Georgia,serif" font-size="20" fill="#7c5a16">1 oz</text>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="band wrap" id="precios">
+    <h2>Precios por producto</h2>
+    <p style="color:var(--mute);margin:0">Precio por unidad, IVA exento (oro de inversión). La prima es lo que pagas por encima del valor del oro que contiene.</p>
+    <div class="ctrl">
+      <div class="tabs" role="tablist" id="tabs"></div>
+      <div class="unit" role="group" aria-label="Mostrar precio">
+        <button type="button" data-u="u" aria-pressed="true">Por unidad</button>
+        <button type="button" data-u="g" aria-pressed="false">Por gramo de oro</button>
+      </div>
+    </div>
+    <div id="tablewrap"><p class="note">Cargando precios…</p></div>
+  </section>
+
+  <section class="band wrap" id="metodo">
+    <div class="cols">
+      <div class="card">
+        <h2>Cómo comparamos</h2>
+        <ul>
+          <li>Cada día consultamos el precio público de cada tienda para una unidad.</li>
+          <li>Ordenamos solo por precio. Ninguna tienda puede pagar por subir puestos.</li>
+          <li>Calculamos la prima frente al precio del oro al contado del momento de la consulta.</li>
+          <li>El precio puede cambiar en minutos. Confírmalo siempre en la tienda antes de pagar.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h2>Transparencia</h2>
+        <p>Algunos enlaces pueden ser de afiliado: si compras a través de ellos, la tienda nos paga una pequeña comisión sin coste para ti. Eso nunca cambia el orden de la tabla.</p>
+        <p>Comparaoro no es un asesor financiero. Esta información no es una recomendación de inversión.</p>
+      </div>
+      <div class="card" id="alertas">
+        <h2>Alertas de precio</h2>
+        <p>Muy pronto: te avisaremos por correo cuando una moneda o lingote baje del precio que elijas.</p>
+        <form onsubmit="return false" aria-label="Alertas de precio (próximamente)">
+          <select disabled aria-label="Producto"><option>Krugerrand 1 oz</option></select>
+          <input type="email" placeholder="tu@correo.es" disabled aria-label="Correo electrónico">
+          <button type="button" disabled>Próximamente</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="band wrap">
+  <p>© 2026 Comparaoro · Precios orientativos obtenidos de las webs públicas de cada tienda. <span id="fsrc"></span></p>
+</footer>
+
+<script>
+{
+const eur=(n,d=2)=>n.toLocaleString('es-ES',{minimumFractionDigits:d,maximumFractionDigits:d})+' €';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const board=document.getElementById('board'),tabs=document.getElementById('tabs'),tw=document.getElementById('tablewrap');
+let data=null,cur=null,unit='u';
+const G=31.1035;
+try{if(localStorage.getItem('co-unit')==='g')unit='g'}catch(e){}
+const perG=(p,o)=>o.price/(p.fineOz*G);
+const show=(p,o,d)=>unit==='g'?eur(perG(p,o))+'/g':eur(o.price,d);
+const other=(p,o)=>unit==='g'?eur(o.price)+' la unidad':eur(perG(p,o))+'/g de oro';
+const ub=document.querySelectorAll('.unit button');
+function setUnit(u){unit=u;ub.forEach(b=>b.setAttribute('aria-pressed',b.dataset.u===u));try{localStorage.setItem('co-unit',u)}catch(e){}if(data){renderBoard();renderTable()}}
+ub.forEach(b=>b.addEventListener('click',()=>setUnit(b.dataset.u)));
+setUnit(unit);
+
+function sorted(p){return [...p.offers].sort((a,b)=>a.price-b.price)}
+function prem(p,o){return (o.price/(data.spotEurOz*p.fineOz)-1)*100}
+
+function renderBoard(){
+  board.innerHTML=data.products.map(p=>{const o=sorted(p)[0],d=data.dealers[o.dealer];
+    return `<a class="tile" href="#${esc(p.id)}" data-id="${esc(p.id)}"><b>${esc(p.name)}</b><span class="p">${show(p,o,0)}</span><small>Mejor precio: ${esc(d.name)}</small></a>`}).join('');
+  board.querySelectorAll('.tile').forEach(t=>t.addEventListener('click',e=>{e.preventDefault();select(t.dataset.id);history.replaceState(null,'','#'+t.dataset.id);document.getElementById('precios').scrollIntoView({behavior:'smooth'})}));
+}
+function renderTabs(){
+  tabs.innerHTML=data.products.map(p=>`<button role="tab" id="tab-${esc(p.id)}" aria-selected="${p.id===cur}" data-id="${esc(p.id)}">${esc(p.name)}</button>`).join('');
+  tabs.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{select(b.dataset.id);history.replaceState(null,'','#'+b.dataset.id)}));
+}
+function renderTable(){
+  const p=data.products.find(x=>x.id===cur),list=sorted(p),maxP=Math.max(...list.map(o=>prem(p,o)),1),best=list[0].price;
+  tw.innerHTML=`<table class="stack" role="tabpanel" aria-labelledby="tab-${esc(p.id)}"><thead><tr><th>Puesto</th><th>Tienda</th><th>Producto</th><th class="num">${unit==='g'?'Precio por gramo':'Precio'}</th><th class="num">Prima</th><th><span class="sr">Comprar</span></th></tr></thead><tbody>`+
+  list.map((o,i)=>{const d=data.dealers[o.dealer],pr=prem(p,o),diff=o.price-best;
+    return `<tr class="${i?'':'best'}"><td class="rank">${i+1}</td><td><b>${esc(d.name)}</b>${i?'':'<span class="tag">Más barato</span>'}</td><td>${esc(o.item)}${o.note?`<span class="note">${esc(o.note)}</span>`:''}</td><td class="num">${show(p,o)}<span class="note">${other(p,o)}</span>${i?`<span class="note">+${eur(diff)} por unidad</span>`:''}</td><td class="num"><span class="prem"><span class="bar"><span style="width:${Math.max(4,pr/maxP*100).toFixed(1)}%"></span></span>${pr.toLocaleString('es-ES',{maximumFractionDigits:1})} %</span></td><td class="act"><a class="go" href="${esc(o.url)}" rel="sponsored noopener" target="_blank">Ver oferta</a></td></tr>`}).join('')+`</tbody></table>`;
+}
+function select(id){if(!data.products.some(p=>p.id===id))id=data.products[0].id;cur=id;renderTabs();renderTable()}
+
+fetch('prices.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{
+  data=j;
+  document.getElementById('spot').textContent=eur(j.spotEurOz);
+  document.getElementById('spotg').textContent=eur(j.spotEurOz/G);
+  document.getElementById('upd').textContent=j.updatedLabel;
+  document.getElementById('fsrc').textContent=j.spotNote;
+  renderBoard();
+  select(location.hash.slice(1));
+  addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(data.products.some(p=>p.id===h))select(h)});
+}).catch(()=>{tw.innerHTML='<p class="err">No se pudieron cargar los precios. Vuelve a intentarlo en unos minutos.</p>';board.innerHTML=''});
+}
+</script>
+</body>
+</html>

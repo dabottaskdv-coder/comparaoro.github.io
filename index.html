@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Comparaoro: precio del oro hoy</title>
+<title>Comparaoro: today's gold price</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Instrument+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -78,16 +78,16 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
 </head>
 <body>
 <header>
-  <nav aria-label="Principal">
-    <a class="logo" href="#precios"><i></i>Comparaoro</a>
-    <ul><li><a href="#precios">Precios de hoy</a></li><li><a href="#metodo">Cómo comparamos</a></li><li><a href="#alertas">Alertas</a></li></ul>
+  <nav aria-label="Main">
+    <a class="logo" href="#prices"><i></i>Comparaoro</a>
+    <ul><li><a href="#prices">Today's prices</a></li><li><a href="#method">How we compare</a></li><li><a href="#alerts">Alerts</a></li></ul>
   </nav>
   <div class="band wrap hero">
     <div>
-      <h1>El oro físico más barato de hoy, tienda por tienda</h1>
-      <p class="sub">Comparamos cada día monedas y lingotes de oro de inversión en tiendas fiables que venden en España. Siempre ordenados por precio y nunca por quién paga.</p>
+      <h1>Today's cheapest physical gold, dealer by dealer</h1>
+      <p class="sub">Every day we compare investment gold coins and bars from trusted dealers selling in Spain. Always ranked by price, never by who pays.</p>
       <div class="board" id="board" aria-live="polite"></div>
-      <div class="spot"><span>Oro al contado: <strong id="spot">…</strong> / oz · <strong id="spotg">…</strong> / g</span><span>Actualizado: <strong id="upd">…</strong></span></div>
+      <div class="spot"><span>Spot gold: <strong id="spot">…</strong> / oz · <strong id="spotg">…</strong> / g</span><span>Updated: <strong id="upd">…</strong></span></div>
     </div>
     <div class="pic" aria-hidden="true">
       <svg viewBox="0 0 500 400">
@@ -96,7 +96,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
           <linearGradient id="side" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b8892a"/><stop offset="1" stop-color="#7c5a16"/></linearGradient>
           <linearGradient id="end" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#946c1e"/><stop offset="1" stop-color="#5f430e"/></linearGradient>
           <linearGradient id="gl" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
-          <g id="bar"><path d="M0 60 L40 0 H200 L240 60 Z" fill="url(#top)"/><path d="M0 60 H240 V96 H0 Z" fill="url(#side)"/><path d="M240 60 L200 0 V36 L240 96Z" fill="url(#end)" opacity=".0"/><path d="M58 16 H182 L196 44 H44 Z" fill="none" stroke="#a37a22" stroke-width="2" opacity=".55"/><text x="120" y="38" text-anchor="middle" font-family="Georgia,serif" font-size="14" fill="#8a6a1f" opacity=".8">999,9</text></g>
+          <g id="bar"><path d="M0 60 L40 0 H200 L240 60 Z" fill="url(#top)"/><path d="M0 60 H240 V96 H0 Z" fill="url(#side)"/><path d="M240 60 L200 0 V36 L240 96Z" fill="url(#end)" opacity=".0"/><path d="M58 16 H182 L196 44 H44 Z" fill="none" stroke="#a37a22" stroke-width="2" opacity=".55"/><text x="120" y="38" text-anchor="middle" font-family="Georgia,serif" font-size="14" fill="#8a6a1f" opacity=".8">999.9</text></g>
           <clipPath id="clipb"><path d="M0 60 L40 0 H200 L240 60 V96 H0Z"/></clipPath>
         </defs>
         <ellipse cx="250" cy="372" rx="215" ry="18" fill="#000" opacity=".28"/>
@@ -112,42 +112,42 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
 </header>
 
 <main>
-  <section class="band wrap" id="precios">
-    <h2>Precios por producto</h2>
-    <p style="color:var(--mute);margin:0">Precio por unidad, IVA exento (oro de inversión). La prima es lo que pagas por encima del valor del oro que contiene.</p>
+  <section class="band wrap" id="prices">
+    <h2>Prices by product</h2>
+    <p style="color:var(--mute);margin:0">Price per unit, VAT-exempt (investment gold). The premium is what you pay above the value of the gold it contains.</p>
     <div class="ctrl">
       <div class="tabs" role="tablist" id="tabs"></div>
-      <div class="unit" role="group" aria-label="Mostrar precio">
-        <button type="button" data-u="u" aria-pressed="true">Por unidad</button>
-        <button type="button" data-u="g" aria-pressed="false">Por gramo de oro</button>
+      <div class="unit" role="group" aria-label="Show price">
+        <button type="button" data-u="u" aria-pressed="true">Per unit</button>
+        <button type="button" data-u="g" aria-pressed="false">Per gram of gold</button>
       </div>
     </div>
-    <div id="tablewrap"><p class="note">Cargando precios…</p></div>
+    <div id="tablewrap"><p class="note">Loading prices…</p></div>
   </section>
 
-  <section class="band wrap" id="metodo">
+  <section class="band wrap" id="method">
     <div class="cols">
       <div class="card">
-        <h2>Cómo comparamos</h2>
+        <h2>How we compare</h2>
         <ul>
-          <li>Cada día consultamos el precio público de cada tienda para una unidad.</li>
-          <li>Ordenamos solo por precio. Ninguna tienda puede pagar por subir puestos.</li>
-          <li>Calculamos la prima frente al precio del oro al contado del momento de la consulta.</li>
-          <li>El precio puede cambiar en minutos. Confírmalo siempre en la tienda antes de pagar.</li>
+          <li>Every day we check each dealer's public price for a single unit.</li>
+          <li>We rank by price only. No dealer can pay to move up.</li>
+          <li>We calculate the premium against the spot gold price at the time of the check.</li>
+          <li>Prices can change within minutes. Always confirm with the dealer before you pay.</li>
         </ul>
       </div>
       <div class="card">
-        <h2>Transparencia</h2>
-        <p>Algunos enlaces pueden ser de afiliado: si compras a través de ellos, la tienda nos paga una pequeña comisión sin coste para ti. Eso nunca cambia el orden de la tabla.</p>
-        <p>Comparaoro no es un asesor financiero. Esta información no es una recomendación de inversión.</p>
+        <h2>Transparency</h2>
+        <p>Some links may be affiliate links: if you buy through them, the dealer pays us a small commission at no cost to you. That never changes the order of the table.</p>
+        <p>Comparaoro is not a financial adviser. This information is not investment advice.</p>
       </div>
-      <div class="card" id="alertas">
-        <h2>Alertas de precio</h2>
-        <p>Muy pronto: te avisaremos por correo cuando una moneda o lingote baje del precio que elijas.</p>
-        <form onsubmit="return false" aria-label="Alertas de precio (próximamente)">
-          <select disabled aria-label="Producto"><option>Krugerrand 1 oz</option></select>
-          <input type="email" placeholder="tu@correo.es" disabled aria-label="Correo electrónico">
-          <button type="button" disabled>Próximamente</button>
+      <div class="card" id="alerts">
+        <h2>Price alerts</h2>
+        <p>Coming soon: we'll email you when a coin or bar drops below the price you choose.</p>
+        <form onsubmit="return false" aria-label="Price alerts (coming soon)">
+          <select disabled aria-label="Product"><option>Krugerrand 1 oz</option></select>
+          <input type="email" placeholder="you@example.com" disabled aria-label="Email">
+          <button type="button" disabled>Coming soon</button>
         </form>
       </div>
     </div>
@@ -155,12 +155,12 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
 </main>
 
 <footer class="band wrap">
-  <p>© 2026 Comparaoro · Precios orientativos obtenidos de las webs públicas de cada tienda. <span id="fsrc"></span></p>
+  <p>© 2026 Comparaoro · Indicative prices taken from each dealer's public website. <span id="fsrc"></span></p>
 </footer>
 
 <script>
 {
-const eur=(n,d=2)=>n.toLocaleString('es-ES',{minimumFractionDigits:d,maximumFractionDigits:d})+' €';
+const eur=(n,d=2)=>n.toLocaleString('en-IE',{style:'currency',currency:'EUR',minimumFractionDigits:d,maximumFractionDigits:d});
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const board=document.getElementById('board'),tabs=document.getElementById('tabs'),tw=document.getElementById('tablewrap');
 let data=null,cur=null,unit='u';
@@ -168,7 +168,7 @@ const G=31.1035;
 try{if(localStorage.getItem('co-unit')==='g')unit='g'}catch(e){}
 const perG=(p,o)=>o.price/(p.fineOz*G);
 const show=(p,o,d)=>unit==='g'?eur(perG(p,o))+'/g':eur(o.price,d);
-const other=(p,o)=>unit==='g'?eur(o.price)+' la unidad':eur(perG(p,o))+'/g de oro';
+const other=(p,o)=>unit==='g'?eur(o.price)+' per unit':eur(perG(p,o))+'/g of gold';
 const ub=document.querySelectorAll('.unit button');
 function setUnit(u){unit=u;ub.forEach(b=>b.setAttribute('aria-pressed',b.dataset.u===u));try{localStorage.setItem('co-unit',u)}catch(e){}if(data){renderBoard();renderTable()}}
 ub.forEach(b=>b.addEventListener('click',()=>setUnit(b.dataset.u)));
@@ -179,8 +179,8 @@ function prem(p,o){return (o.price/(data.spotEurOz*p.fineOz)-1)*100}
 
 function renderBoard(){
   board.innerHTML=data.products.map(p=>{const o=sorted(p)[0],d=data.dealers[o.dealer];
-    return `<a class="tile" href="#${esc(p.id)}" data-id="${esc(p.id)}"><b>${esc(p.name)}</b><span class="p">${show(p,o,0)}</span><small>Mejor precio: ${esc(d.name)}</small></a>`}).join('');
-  board.querySelectorAll('.tile').forEach(t=>t.addEventListener('click',e=>{e.preventDefault();select(t.dataset.id);history.replaceState(null,'','#'+t.dataset.id);document.getElementById('precios').scrollIntoView({behavior:'smooth'})}));
+    return `<a class="tile" href="#${esc(p.id)}" data-id="${esc(p.id)}"><b>${esc(p.name)}</b><span class="p">${show(p,o,0)}</span><small>Best price: ${esc(d.name)}</small></a>`}).join('');
+  board.querySelectorAll('.tile').forEach(t=>t.addEventListener('click',e=>{e.preventDefault();select(t.dataset.id);history.replaceState(null,'','#'+t.dataset.id);document.getElementById('prices').scrollIntoView({behavior:'smooth'})}));
 }
 function renderTabs(){
   tabs.innerHTML=data.products.map(p=>`<button role="tab" id="tab-${esc(p.id)}" aria-selected="${p.id===cur}" data-id="${esc(p.id)}">${esc(p.name)}</button>`).join('');
@@ -188,9 +188,9 @@ function renderTabs(){
 }
 function renderTable(){
   const p=data.products.find(x=>x.id===cur),list=sorted(p),maxP=Math.max(...list.map(o=>prem(p,o)),1),best=list[0].price;
-  tw.innerHTML=`<table class="stack" role="tabpanel" aria-labelledby="tab-${esc(p.id)}"><thead><tr><th>Puesto</th><th>Tienda</th><th>Producto</th><th class="num">${unit==='g'?'Precio por gramo':'Precio'}</th><th class="num">Prima</th><th><span class="sr">Comprar</span></th></tr></thead><tbody>`+
+  tw.innerHTML=`<table class="stack" role="tabpanel" aria-labelledby="tab-${esc(p.id)}"><thead><tr><th>Rank</th><th>Dealer</th><th>Product</th><th class="num">${unit==='g'?'Price per gram':'Price'}</th><th class="num">Premium</th><th><span class="sr">Buy</span></th></tr></thead><tbody>`+
   list.map((o,i)=>{const d=data.dealers[o.dealer],pr=prem(p,o),diff=o.price-best;
-    return `<tr class="${i?'':'best'}"><td class="rank">${i+1}</td><td><b>${esc(d.name)}</b>${i?'':'<span class="tag">Más barato</span>'}</td><td>${esc(o.item)}${o.note?`<span class="note">${esc(o.note)}</span>`:''}</td><td class="num">${show(p,o)}<span class="note">${other(p,o)}</span>${i?`<span class="note">+${eur(diff)} por unidad</span>`:''}</td><td class="num"><span class="prem"><span class="bar"><span style="width:${Math.max(4,pr/maxP*100).toFixed(1)}%"></span></span>${pr.toLocaleString('es-ES',{maximumFractionDigits:1})} %</span></td><td class="act"><a class="go" href="${esc(o.url)}" rel="sponsored noopener" target="_blank">Ver oferta</a></td></tr>`}).join('')+`</tbody></table>`;
+    return `<tr class="${i?'':'best'}"><td class="rank">${i+1}</td><td><b>${esc(d.name)}</b>${i?'':'<span class="tag">Cheapest</span>'}</td><td>${esc(o.item)}${o.note?`<span class="note">${esc(o.note)}</span>`:''}</td><td class="num">${show(p,o)}<span class="note">${other(p,o)}</span>${i?`<span class="note">+${eur(diff)} per unit</span>`:''}</td><td class="num"><span class="prem"><span class="bar"><span style="width:${Math.max(4,pr/maxP*100).toFixed(1)}%"></span></span>${pr.toLocaleString('en-IE',{maximumFractionDigits:1})}%</span></td><td class="act"><a class="go" href="${esc(o.url)}" rel="sponsored noopener" target="_blank">View offer</a></td></tr>`}).join('')+`</tbody></table>`;
 }
 function select(id){if(!data.products.some(p=>p.id===id))id=data.products[0].id;cur=id;renderTabs();renderTable()}
 
@@ -203,7 +203,7 @@ fetch('prices.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json(
   renderBoard();
   select(location.hash.slice(1));
   addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(data.products.some(p=>p.id===h))select(h)});
-}).catch(()=>{tw.innerHTML='<p class="err">No se pudieron cargar los precios. Vuelve a intentarlo en unos minutos.</p>';board.innerHTML=''});
+}).catch(()=>{tw.innerHTML='<p class="err">Could not load prices. Please try again in a few minutes.</p>';board.innerHTML=''});
 }
 </script>
 </body>

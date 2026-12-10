@@ -1,0 +1,11 @@
+[
+  {
+    "code": "es",
+    "name": "Spain",
+    "flag": "🇪🇸",
+    "currency": "EUR",
+    "locale": "en-IE",
+    "taxNote": "VAT-exempt (investment gold)",
+    "file": "prices/es.json"
+  }
+]

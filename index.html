@@ -69,6 +69,8 @@ input,select{font:16px "Instrument Sans",sans-serif;min-height:44px;padding:0 12
 form button{min-height:44px;padding:0 18px;border-radius:8px;border:0;background:var(--line);color:var(--mute);font:700 16px "Instrument Sans",sans-serif}
 footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
 .err{color:#b3261e}
+.cty select{font:600 15px "Instrument Sans",sans-serif;min-height:40px;padding:0 10px;border-radius:999px;border:1px solid color-mix(in srgb,var(--gold) 55%,transparent);background:transparent;color:var(--bandink);cursor:pointer}
+.cty option{color:#1d1716;background:#fff}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media(max-width:820px){.hero{grid-template-columns:1fr}.pic{aspect-ratio:16/7;order:-1;max-height:220px}}
 @media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mute);font-size:13px}.stack td:empty{display:none}.stack .prem{justify-content:flex-start}.stack td.act{padding-inline-start:0}.stack td.act::before{display:none}.stack .go{width:100%}}
@@ -81,11 +83,12 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
   <nav aria-label="Main">
     <a class="logo" href="#prices"><i></i>Comparaoro</a>
     <ul><li><a href="#prices">Today's prices</a></li><li><a href="#method">How we compare</a></li><li><a href="#alerts">Alerts</a></li></ul>
+    <label class="cty"><span class="sr">Country</span><select id="country" aria-label="Country"></select></label>
   </nav>
   <div class="band wrap hero">
     <div>
       <h1>Today's cheapest physical gold, dealer by dealer</h1>
-      <p class="sub">Every day we compare investment gold coins and bars from trusted dealers selling in Spain. Always ranked by price, never by who pays.</p>
+      <p class="sub">Every day we compare investment gold coins and bars from trusted dealers selling in <span id="cname">your country</span>. Always ranked by price, never by who pays.</p>
       <div class="board" id="board" aria-live="polite"></div>
       <div class="spot"><span>Spot gold: <strong id="spot">…</strong> / oz · <strong id="spotg">…</strong> / g</span><span>Updated: <strong id="upd">…</strong></span></div>
     </div>
@@ -114,7 +117,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
 <main>
   <section class="band wrap" id="prices">
     <h2>Prices by product</h2>
-    <p style="color:var(--mute);margin:0">Price per unit, VAT-exempt (investment gold). The premium is what you pay above the value of the gold it contains.</p>
+    <p style="color:var(--mute);margin:0">Price per unit, <span id="tax">including any taxes</span>. The premium is what you pay above the value of the gold it contains.</p>
     <div class="ctrl">
       <div class="tabs" role="tablist" id="tabs"></div>
       <div class="unit" role="group" aria-label="Show price">
@@ -160,27 +163,29 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
 
 <script>
 {
-const eur=(n,d=2)=>n.toLocaleString('en-IE',{style:'currency',currency:'EUR',minimumFractionDigits:d,maximumFractionDigits:d});
+let C=null;
+const money=(n,d=2)=>n.toLocaleString(C.locale,{style:'currency',currency:C.currency,minimumFractionDigits:d,maximumFractionDigits:d});
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const board=document.getElementById('board'),tabs=document.getElementById('tabs'),tw=document.getElementById('tablewrap');
+const $=id=>document.getElementById(id);
+const board=$('board'),tabs=$('tabs'),tw=$('tablewrap'),sel=$('country');
 let data=null,cur=null,unit='u';
 const G=31.1035;
 try{if(localStorage.getItem('co-unit')==='g')unit='g'}catch(e){}
 const perG=(p,o)=>o.price/(p.fineOz*G);
-const show=(p,o,d)=>unit==='g'?eur(perG(p,o))+'/g':eur(o.price,d);
-const other=(p,o)=>unit==='g'?eur(o.price)+' per unit':eur(perG(p,o))+'/g of gold';
+const show=(p,o,d)=>unit==='g'?money(perG(p,o))+'/g':money(o.price,d);
+const other=(p,o)=>unit==='g'?money(o.price)+' per unit':money(perG(p,o))+'/g of gold';
 const ub=document.querySelectorAll('.unit button');
 function setUnit(u){unit=u;ub.forEach(b=>b.setAttribute('aria-pressed',b.dataset.u===u));try{localStorage.setItem('co-unit',u)}catch(e){}if(data){renderBoard();renderTable()}}
 ub.forEach(b=>b.addEventListener('click',()=>setUnit(b.dataset.u)));
 setUnit(unit);
 
 function sorted(p){return [...p.offers].sort((a,b)=>a.price-b.price)}
-function prem(p,o){return (o.price/(data.spotEurOz*p.fineOz)-1)*100}
+function prem(p,o){return (o.price/(data.spotOz*p.fineOz)-1)*100}
 
 function renderBoard(){
   board.innerHTML=data.products.map(p=>{const o=sorted(p)[0],d=data.dealers[o.dealer];
     return `<a class="tile" href="#${esc(p.id)}" data-id="${esc(p.id)}"><b>${esc(p.name)}</b><span class="p">${show(p,o,0)}</span><small>Best price: ${esc(d.name)}</small></a>`}).join('');
-  board.querySelectorAll('.tile').forEach(t=>t.addEventListener('click',e=>{e.preventDefault();select(t.dataset.id);history.replaceState(null,'','#'+t.dataset.id);document.getElementById('prices').scrollIntoView({behavior:'smooth'})}));
+  board.querySelectorAll('.tile').forEach(t=>t.addEventListener('click',e=>{e.preventDefault();select(t.dataset.id);history.replaceState(null,'','#'+t.dataset.id);$('prices').scrollIntoView({behavior:'smooth'})}));
 }
 function renderTabs(){
   tabs.innerHTML=data.products.map(p=>`<button role="tab" id="tab-${esc(p.id)}" aria-selected="${p.id===cur}" data-id="${esc(p.id)}">${esc(p.name)}</button>`).join('');
@@ -190,20 +195,41 @@ function renderTable(){
   const p=data.products.find(x=>x.id===cur),list=sorted(p),maxP=Math.max(...list.map(o=>prem(p,o)),1),best=list[0].price;
   tw.innerHTML=`<table class="stack" role="tabpanel" aria-labelledby="tab-${esc(p.id)}"><thead><tr><th>Rank</th><th>Dealer</th><th>Product</th><th class="num">${unit==='g'?'Price per gram':'Price'}</th><th class="num">Premium</th><th><span class="sr">Buy</span></th></tr></thead><tbody>`+
   list.map((o,i)=>{const d=data.dealers[o.dealer],pr=prem(p,o),diff=o.price-best;
-    return `<tr class="${i?'':'best'}"><td class="rank">${i+1}</td><td><b>${esc(d.name)}</b>${i?'':'<span class="tag">Cheapest</span>'}</td><td>${esc(o.item)}${o.note?`<span class="note">${esc(o.note)}</span>`:''}</td><td class="num">${show(p,o)}<span class="note">${other(p,o)}</span>${i?`<span class="note">+${eur(diff)} per unit</span>`:''}</td><td class="num"><span class="prem"><span class="bar"><span style="width:${Math.max(4,pr/maxP*100).toFixed(1)}%"></span></span>${pr.toLocaleString('en-IE',{maximumFractionDigits:1})}%</span></td><td class="act"><a class="go" href="${esc(o.url)}" rel="sponsored noopener" target="_blank">View offer</a></td></tr>`}).join('')+`</tbody></table>`;
+    return `<tr class="${i?'':'best'}"><td class="rank">${i+1}</td><td><b>${esc(d.name)}</b>${i?'':'<span class="tag">Cheapest</span>'}</td><td>${esc(o.item)}${o.note?`<span class="note">${esc(o.note)}</span>`:''}</td><td class="num">${show(p,o)}<span class="note">${other(p,o)}</span>${i?`<span class="note">+${money(diff)} per unit</span>`:''}</td><td class="num"><span class="prem"><span class="bar"><span style="width:${Math.max(4,pr/maxP*100).toFixed(1)}%"></span></span>${pr.toLocaleString('en',{maximumFractionDigits:1})}%</span></td><td class="act"><a class="go" href="${esc(o.url)}" rel="sponsored noopener" target="_blank">View offer</a></td></tr>`}).join('')+`</tbody></table>`;
 }
-function select(id){if(!data.products.some(p=>p.id===id))id=data.products[0].id;cur=id;renderTabs();renderTable()}
+function select(id){if(!data.products.some(p=>p.id===id))id=(data.products.some(p=>p.id===cur)?cur:data.products[0].id);cur=id;renderTabs();renderTable()}
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(data&&data.products.some(p=>p.id===h))select(h)});
+const fail=()=>{tw.innerHTML='<p class="err">Could not load prices. Please try again in a few minutes.</p>';board.innerHTML=''};
 
-fetch('prices.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{
-  data=j;
-  document.getElementById('spot').textContent=eur(j.spotEurOz);
-  document.getElementById('spotg').textContent=eur(j.spotEurOz/G);
-  document.getElementById('upd').textContent=j.updatedLabel;
-  document.getElementById('fsrc').textContent=j.spotNote;
-  renderBoard();
-  select(location.hash.slice(1));
-  addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(data.products.some(p=>p.id===h))select(h)});
-}).catch(()=>{tw.innerHTML='<p class="err">Could not load prices. Please try again in a few minutes.</p>';board.innerHTML=''});
+function loadCountry(c,byUser){
+  C=c;data=null;
+  try{localStorage.setItem('co-country',c.code)}catch(e){}
+  if(byUser){const u=new URL(location.href);u.searchParams.set('country',c.code);history.replaceState(null,'',u)}
+  $('cname').textContent=c.name;$('tax').textContent=c.taxNote;
+  tw.innerHTML='<p class="note">Loading prices…</p>';
+  fetch(c.file,{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{
+    if(C!==c)return;
+    data=j;
+    $('spot').textContent=money(j.spotOz);
+    $('spotg').textContent=money(j.spotOz/G);
+    $('upd').textContent=j.updatedLabel;
+    $('fsrc').textContent=j.spotNote||'';
+    renderBoard();
+    select(location.hash.slice(1));
+  }).catch(fail);
+}
+
+fetch('countries.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(list=>{
+  const ok=x=>x&&list.some(c=>c.code===x);
+  let saved=null;try{saved=localStorage.getItem('co-country')}catch(e){}
+  const fromUrl=new URLSearchParams(location.search).get('country');
+  const fromLang=(navigator.languages||[navigator.language]).map(l=>(l||'').split('-')[1]?.toLowerCase()).find(ok);
+  const code=[fromUrl,saved,fromLang].find(ok)||list[0].code;
+  sel.innerHTML=list.map(c=>`<option value="${esc(c.code)}">${esc(c.flag)} ${esc(c.name)}</option>`).join('')+'<option disabled>More countries soon</option>';
+  sel.value=code;
+  sel.addEventListener('change',()=>loadCountry(list.find(c=>c.code===sel.value),true));
+  loadCountry(list.find(c=>c.code===code));
+}).catch(fail);
 }
 </script>
 </body>

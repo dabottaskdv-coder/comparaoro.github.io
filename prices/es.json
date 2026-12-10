@@ -1,7 +1,7 @@
 {
   "updated": "2026-12-10T20:20:00+01:00",
   "updatedLabel": "Thursday 10 December 2026, 20:20",
-  "spotEurOz": 3446.32,
+  "spotOz": 3446.32,
   "spotNote": "Reference derived from the price and premium published by StoneX Bullion for the Valcambi 1 oz bar.",
   "dealers": {
     "stonex": {
@@ -59,7 +59,7 @@
       ]
     },
     {
-      "id": "lingote-1oz",
+      "id": "bar-1oz",
       "name": "1 oz bar",
       "kind": "Bar",
       "fineOz": 1,
@@ -95,7 +95,7 @@
       ]
     },
     {
-      "id": "lingote-100g",
+      "id": "bar-100g",
       "name": "100 g bar",
       "kind": "Bar",
       "fineOz": 3.21507,

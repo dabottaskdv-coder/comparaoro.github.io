@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-11T13:56:00+01:00",
-  "updatedLabel": "Friday 11 December 2026, 13:56",
-  "spotOz": 3439.17,
+  "updated": "2026-12-12T13:59:00+01:00",
+  "updatedLabel": "Saturday 12 December 2026, 13:59",
+  "spotOz": 3510.45,
   "spotNote": "Reference derived from the price and premium published by StoneX Bullion for the Valcambi 1 oz bar.",
   "dealers": {
     "stonex": {
@@ -39,20 +39,20 @@
           "dealer": "stonex",
           "item": "Krugerrand 2026",
           "price": 3552.32,
-          "note": "Sold out; price not updated today",
+          "note": "Price not updated today",
           "url": "https://stonexbullion.com/es/monedas-de-oro/krugerrand/1-oz-krugerrand-oro-2026/"
         },
         {
           "dealer": "degussa",
-          "item": "Krugerrand, current year",
-          "price": 3593.5,
-          "note": "1 pm reference price",
-          "url": "https://degussa.com/es-en/header_navigation/prices/reference-prices/"
+          "item": "Krugerrand, various years",
+          "price": 3668.8,
+          "note": "Price list, 12 Dec 13:55",
+          "url": "https://degussa.com/es-en/header_navigation/prices/price-list/"
         },
         {
           "dealer": "goldavenue",
           "item": "Krugerrand, mixed years",
-          "price": 3545.69,
+          "price": 3584.26,
           "note": "Vault price; plus €7 delivery",
           "url": "https://www.goldavenue.com/es/comprar/oro/producto/1-onza-moneda-oro-fino-916-7-krugerrand-anos-mixtos"
         }
@@ -67,7 +67,7 @@
         {
           "dealer": "stonex",
           "item": "Valcambi 1 oz",
-          "price": 3510.67,
+          "price": 3579.45,
           "note": "\"From\" price",
           "url": "https://stonexbullion.com/es/lingotes-de-oro/1oz/1-oz-lingote-de-oro-valcambi/"
         },
@@ -81,15 +81,15 @@
         {
           "dealer": "degussa",
           "item": "Degussa 1 oz",
-          "price": 3570.7,
-          "note": "1 pm reference price",
-          "url": "https://degussa.com/es-en/header_navigation/prices/reference-prices/"
+          "price": 3586.5,
+          "note": "Price list, 12 Dec 13:55",
+          "url": "https://degussa.com/es-en/header_navigation/prices/price-list/"
         },
         {
           "dealer": "goldavenue",
           "item": "Perth Mint 1 oz",
-          "price": 3556.11,
-          "note": "",
+          "price": 3591.58,
+          "note": "Vault price",
           "url": "https://www.goldavenue.com/es/comprar/oro"
         }
       ]
@@ -103,7 +103,7 @@
         {
           "dealer": "stonex",
           "item": "Valcambi 100 g cast",
-          "price": 11189.21,
+          "price": 11473.98,
           "note": "",
           "url": "https://stonexbullion.com/es/lingotes-de-oro/100g/100g-lingote-de-oro-valcambi-fundido/"
         },
@@ -117,16 +117,16 @@
         {
           "dealer": "goldavenue",
           "item": "Argor-Heraeus 100 g cast",
-          "price": 11336.66,
-          "note": "",
+          "price": 11436.77,
+          "note": "Ships in 30–45 days",
           "url": "https://www.goldavenue.com/es/comprar/oro"
         },
         {
           "dealer": "degussa",
           "item": "Degussa 100 g cast",
-          "price": 11500.5,
-          "note": "1 pm reference price",
-          "url": "https://degussa.com/es-en/header_navigation/prices/reference-prices/"
+          "price": 11557.0,
+          "note": "Price list, 12 Dec 13:55",
+          "url": "https://degussa.com/es-en/header_navigation/prices/price-list/"
         }
       ]
     }

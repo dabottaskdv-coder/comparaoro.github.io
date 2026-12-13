@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-12T13:59:00+01:00",
-  "updatedLabel": "Saturday 12 December 2026, 13:59",
+  "updated": "2026-12-13T14:01:00+01:00",
+  "updatedLabel": "Sunday 13 December 2026, 14:01",
   "spotOz": 3510.45,
   "spotNote": "Reference derived from the price and premium published by StoneX Bullion for the Valcambi 1 oz bar.",
   "dealers": {
@@ -32,21 +32,21 @@
           "dealer": "ciode",
           "item": "Krugerrand, various years",
           "price": 3493.99,
-          "note": "\"From\" price, varies by year",
+          "note": "Price not updated today",
           "url": "https://ciode.es/comprar/monedas-de-oro/1-onza-oro/"
         },
         {
           "dealer": "stonex",
           "item": "Krugerrand 2026",
-          "price": 3552.32,
-          "note": "Price not updated today",
+          "price": 3630.45,
+          "note": "Sold out when checked",
           "url": "https://stonexbullion.com/es/monedas-de-oro/krugerrand/1-oz-krugerrand-oro-2026/"
         },
         {
           "dealer": "degussa",
           "item": "Krugerrand, various years",
           "price": 3668.8,
-          "note": "Price list, 12 Dec 13:55",
+          "note": "Price list, 13 Dec 14:00",
           "url": "https://degussa.com/es-en/header_navigation/prices/price-list/"
         },
         {
@@ -67,7 +67,7 @@
         {
           "dealer": "stonex",
           "item": "Valcambi 1 oz",
-          "price": 3579.45,
+          "price": 3602.0,
           "note": "\"From\" price",
           "url": "https://stonexbullion.com/es/lingotes-de-oro/1oz/1-oz-lingote-de-oro-valcambi/"
         },
@@ -75,14 +75,14 @@
           "dealer": "ciode",
           "item": "SEMPSA 1 oz 999.9",
           "price": 3516.89,
-          "note": "\"From\" price",
+          "note": "Price not updated today",
           "url": "https://ciode.es/comprar/lingotes-de-oro/"
         },
         {
           "dealer": "degussa",
           "item": "Degussa 1 oz",
           "price": 3586.5,
-          "note": "Price list, 12 Dec 13:55",
+          "note": "Price list, 13 Dec 14:00",
           "url": "https://degussa.com/es-en/header_navigation/prices/price-list/"
         },
         {
@@ -111,7 +111,7 @@
           "dealer": "ciode",
           "item": "SEMPSA 100 g",
           "price": 11222.83,
-          "note": "\"From\" price",
+          "note": "Price not updated today",
           "url": "https://ciode.es/comprar/lingotes-de-oro/"
         },
         {
@@ -125,7 +125,7 @@
           "dealer": "degussa",
           "item": "Degussa 100 g cast",
           "price": 11557.0,
-          "note": "Price list, 12 Dec 13:55",
+          "note": "Price list, 13 Dec 14:00",
           "url": "https://degussa.com/es-en/header_navigation/prices/price-list/"
         }
       ]

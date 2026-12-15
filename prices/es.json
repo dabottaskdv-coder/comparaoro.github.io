@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-14T14:05:00+01:00",
-  "updatedLabel": "Monday 14 December 2026, 14:05",
-  "spotOz": 3510.45,
+  "updated": "2026-12-15T13:58:00+01:00",
+  "updatedLabel": "Tuesday 15 December 2026, 13:58",
+  "spotOz": 3458.7,
   "spotNote": "Reference derived from the price and premium published by StoneX Bullion for the Valcambi 1 oz bar.",
   "dealers": {
     "stonex": {
@@ -31,28 +31,28 @@
         {
           "dealer": "ciode",
           "item": "Krugerrand, various years",
-          "price": 3493.99,
-          "note": "Price not updated today",
+          "price": 3533.02,
+          "note": "\"From\" price",
           "url": "https://ciode.es/comprar/monedas-de-oro/1-onza-oro/"
         },
         {
           "dealer": "stonex",
           "item": "Krugerrand 2026",
-          "price": 3630.45,
-          "note": "Price not updated today",
+          "price": 3564.92,
+          "note": "Sold out when checked",
           "url": "https://stonexbullion.com/es/monedas-de-oro/krugerrand/1-oz-krugerrand-oro-2026/"
         },
         {
           "dealer": "degussa",
           "item": "Krugerrand, various years",
-          "price": 3658.7,
-          "note": "Price list, 14 Dec 13:55",
-          "url": "https://degussa.com/es-en/header_navigation/prices/price-list/"
+          "price": 3585.4,
+          "note": "1 pm reference price",
+          "url": "https://degussa.com/es-en/header_navigation/prices/reference-prices/"
         },
         {
           "dealer": "goldavenue",
           "item": "Krugerrand, mixed years",
-          "price": 3564.67,
+          "price": 3568.77,
           "note": "Vault price; plus €7 delivery",
           "url": "https://www.goldavenue.com/es/comprar/oro/producto/1-onza-moneda-oro-fino-916-7-krugerrand-anos-mixtos"
         }
@@ -67,28 +67,28 @@
         {
           "dealer": "stonex",
           "item": "Valcambi 1 oz",
-          "price": 3602.0,
-          "note": "Price not updated today",
+          "price": 3536.25,
+          "note": "",
           "url": "https://stonexbullion.com/es/lingotes-de-oro/1oz/1-oz-lingote-de-oro-valcambi/"
         },
         {
           "dealer": "ciode",
           "item": "SEMPSA 1 oz 999.9",
-          "price": 3516.89,
-          "note": "Price not updated today",
+          "price": 3555.93,
+          "note": "\"From\" price",
           "url": "https://ciode.es/comprar/lingotes-de-oro/"
         },
         {
           "dealer": "degussa",
           "item": "Degussa 1 oz",
-          "price": 3576.8,
-          "note": "Price list, 14 Dec 13:55",
-          "url": "https://degussa.com/es-en/header_navigation/prices/price-list/"
+          "price": 3562.4,
+          "note": "1 pm reference price",
+          "url": "https://degussa.com/es-en/header_navigation/prices/reference-prices/"
         },
         {
           "dealer": "goldavenue",
           "item": "Perth Mint 1 oz",
-          "price": 3571.99,
+          "price": 3576.08,
           "note": "Vault price",
           "url": "https://www.goldavenue.com/es/comprar/oro"
         }
@@ -103,30 +103,30 @@
         {
           "dealer": "stonex",
           "item": "Valcambi 100 g cast",
-          "price": 11473.98,
-          "note": "Price not updated today",
+          "price": 11261.94,
+          "note": "",
           "url": "https://stonexbullion.com/es/lingotes-de-oro/100g/100g-lingote-de-oro-valcambi-fundido/"
         },
         {
           "dealer": "ciode",
           "item": "SEMPSA 100 g",
-          "price": 11222.83,
-          "note": "Price not updated today",
+          "price": 11347.65,
+          "note": "\"From\" price",
           "url": "https://ciode.es/comprar/lingotes-de-oro/"
         },
         {
           "dealer": "goldavenue",
           "item": "Argor-Heraeus 100 g cast",
-          "price": 11375.01,
+          "price": 11368.73,
           "note": "Ships in 30–45 days",
           "url": "https://www.goldavenue.com/es/comprar/oro"
         },
         {
           "dealer": "degussa",
           "item": "Degussa 100 g cast",
-          "price": 11525.5,
-          "note": "Price list, 14 Dec 13:55",
-          "url": "https://degussa.com/es-en/header_navigation/prices/price-list/"
+          "price": 11473.7,
+          "note": "1 pm reference price",
+          "url": "https://degussa.com/es-en/header_navigation/prices/reference-prices/"
         }
       ]
     }

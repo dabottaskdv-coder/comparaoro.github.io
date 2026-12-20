@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-19T14:01:00+01:00",
-  "updatedLabel": "Saturday 19 December 2026, 14:01",
+  "updated": "2026-12-20T14:00:00+01:00",
+  "updatedLabel": "Sunday 20 December 2026, 14:00",
   "spotOz": 3476.88,
   "spotNote": "Reference derived from the price and premium published by StoneX Bullion for the Valcambi 1 oz bar.",
   "dealers": {
@@ -31,7 +31,7 @@
         {
           "dealer": "ciode",
           "item": "Krugerrand, various years",
-          "price": 3507.68,
+          "price": 3507.47,
           "note": "\"From\" price",
           "url": "https://ciode.es/comprar/monedas-de-oro/1-onza-oro/"
         },
@@ -74,16 +74,9 @@
         {
           "dealer": "ciode",
           "item": "SEMPSA 1 oz 999.9",
-          "price": 3530.57,
+          "price": 3530.36,
           "note": "\"From\" price",
           "url": "https://ciode.es/comprar/lingotes-de-oro/"
-        },
-        {
-          "dealer": "stonex",
-          "item": "Valcambi 1 oz",
-          "price": 3545.88,
-          "note": "\"From\" price",
-          "url": "https://stonexbullion.com/es/lingotes-de-oro/1oz/1-oz-lingote-de-oro-valcambi/"
         },
         {
           "dealer": "goldavenue",
@@ -91,6 +84,13 @@
           "price": 3561.57,
           "note": "Vault price",
           "url": "https://www.goldavenue.com/es/comprar/oro"
+        },
+        {
+          "dealer": "stonex",
+          "item": "Valcambi 1 oz",
+          "price": 3568.43,
+          "note": "\"From\" price",
+          "url": "https://stonexbullion.com/es/lingotes-de-oro/1oz/1-oz-lingote-de-oro-valcambi/"
         }
       ]
     },
@@ -103,7 +103,7 @@
         {
           "dealer": "ciode",
           "item": "SEMPSA 100 g",
-          "price": 11266.6,
+          "price": 11265.91,
           "note": "\"From\" price",
           "url": "https://ciode.es/comprar/lingotes-de-oro/"
         },
@@ -125,7 +125,7 @@
           "dealer": "stonex",
           "item": "Valcambi 100 g cast",
           "price": 11366.06,
-          "note": "",
+          "note": "Price not updated today",
           "url": "https://stonexbullion.com/es/lingotes-de-oro/100g/100g-lingote-de-oro-valcambi-fundido/"
         }
       ]

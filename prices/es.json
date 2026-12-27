@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-26T14:00:00+01:00",
-  "updatedLabel": "Saturday 26 December 2026, 14:00",
+  "updated": "2026-12-27T14:05:00+01:00",
+  "updatedLabel": "Sunday 27 December 2026, 14:05",
   "spotOz": 3445.9,
   "spotNote": "Reference derived from the price and premium published by StoneX Bullion for the Valcambi 1 oz bar.",
   "dealers": {
@@ -31,7 +31,7 @@
         {
           "dealer": "ciode",
           "item": "Krugerrand, various years",
-          "price": 3473.09,
+          "price": 3473.15,
           "note": "\"From\" price",
           "url": "https://ciode.es/comprar/monedas-de-oro/1-onza-oro/"
         },
@@ -67,7 +67,7 @@
         {
           "dealer": "ciode",
           "item": "SEMPSA 1 oz 999.9",
-          "price": 3495.97,
+          "price": 3496.04,
           "note": "\"From\" price",
           "url": "https://ciode.es/comprar/lingotes-de-oro/"
         },
@@ -89,7 +89,7 @@
           "dealer": "stonex",
           "item": "Valcambi 1 oz",
           "price": 3537.45,
-          "note": "Ships in 6–10 days",
+          "note": "Price not updated today",
           "url": "https://stonexbullion.com/es/lingotes-de-oro/1oz/1-oz-lingote-de-oro-valcambi/"
         }
       ]
@@ -103,7 +103,7 @@
         {
           "dealer": "ciode",
           "item": "SEMPSA 100 g",
-          "price": 11155.95,
+          "price": 11156.19,
           "note": "\"From\" price",
           "url": "https://ciode.es/comprar/lingotes-de-oro/"
         },

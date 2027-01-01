@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-31T14:00:00+01:00",
-  "updatedLabel": "Thursday 31 December 2026, 14:00",
-  "spotOz": 3404.75,
+  "updated": "2027-01-01T13:55:00+01:00",
+  "updatedLabel": "Friday 1 January 2027, 13:55",
+  "spotOz": 3443.21,
   "spotNote": "Reference derived from the price and premium published by StoneX Bullion for the Valcambi 1 oz bar.",
   "dealers": {
     "stonex": {
@@ -31,30 +31,30 @@
         {
           "dealer": "ciode",
           "item": "Krugerrand, various years",
-          "price": 3432.62,
+          "price": 3470.83,
           "note": "\"From\" price",
           "url": "https://ciode.es/comprar/monedas-de-oro/1-onza-oro/"
         },
         {
           "dealer": "goldavenue",
           "item": "Krugerrand, mixed years",
-          "price": 3470.94,
+          "price": 3519.64,
           "note": "Vault price; plus €7 delivery",
           "url": "https://www.goldavenue.com/es/comprar/oro/producto/1-onza-moneda-oro-fino-916-7-krugerrand-anos-mixtos"
-        },
-        {
-          "dealer": "degussa",
-          "item": "Krugerrand, various years",
-          "price": 3498.4,
-          "note": "1 pm reference price",
-          "url": "https://degussa.com/es-en/header_navigation/prices/reference-prices/"
         },
         {
           "dealer": "stonex",
           "item": "Krugerrand 2026",
           "price": 3526.0,
-          "note": "Sold out when checked",
+          "note": "Price not updated today",
           "url": "https://stonexbullion.com/es/monedas-de-oro/krugerrand/1-oz-krugerrand-oro-2026/"
+        },
+        {
+          "dealer": "degussa",
+          "item": "Krugerrand, various years",
+          "price": 3526.9,
+          "note": "1 pm reference price",
+          "url": "https://degussa.com/es-en/header_navigation/prices/reference-prices/"
         }
       ]
     },
@@ -67,28 +67,28 @@
         {
           "dealer": "ciode",
           "item": "SEMPSA 1 oz 999.9",
-          "price": 3456.14,
+          "price": 3493.72,
           "note": "\"From\" price",
           "url": "https://ciode.es/comprar/lingotes-de-oro/"
         },
         {
           "dealer": "degussa",
           "item": "Degussa 1 oz",
-          "price": 3475.0,
+          "price": 3503.3,
           "note": "1 pm reference price",
           "url": "https://degussa.com/es-en/header_navigation/prices/reference-prices/"
         },
         {
           "dealer": "goldavenue",
           "item": "Perth Mint 1 oz",
-          "price": 3478.57,
+          "price": 3527.17,
           "note": "Vault price",
           "url": "https://www.goldavenue.com/en/buy/gold/product/1-oz-gold-bar-the-perth-mint"
         },
         {
           "dealer": "stonex",
           "item": "Valcambi 1 oz",
-          "price": 3496.3,
+          "price": 3534.76,
           "note": "Price incl. €91.55 premium",
           "url": "https://stonexbullion.com/es/lingotes-de-oro/1oz/1-oz-lingote-de-oro-valcambi/"
         }
@@ -103,28 +103,28 @@
         {
           "dealer": "ciode",
           "item": "SEMPSA 100 g",
-          "price": 11028.65,
+          "price": 11148.77,
           "note": "\"From\" price",
           "url": "https://ciode.es/comprar/lingotes-de-oro/"
         },
         {
           "dealer": "goldavenue",
           "item": "Argor-Heraeus 100 g cast",
-          "price": 11054.16,
+          "price": 11210.4,
           "note": "Vault price",
           "url": "https://www.goldavenue.com/en/buy/gold/product/100-gram-gold-cast-bar-argor-heraeus"
         },
         {
           "dealer": "stonex",
           "item": "Valcambi 100 g cast",
-          "price": 11138.16,
+          "price": 11257.79,
           "note": "Ships in 6–10 days",
           "url": "https://stonexbullion.com/es/lingotes-de-oro/100g/100g-lingote-de-oro-valcambi-fundido/"
         },
         {
           "dealer": "degussa",
           "item": "Degussa 100 g cast",
-          "price": 11191.1,
+          "price": 11282.4,
           "note": "1 pm reference price",
           "url": "https://degussa.com/es-en/header_navigation/prices/reference-prices/"
         }

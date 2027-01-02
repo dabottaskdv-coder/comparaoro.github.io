@@ -1,6 +1,6 @@
 {
-  "updated": "2027-01-01T13:55:00+01:00",
-  "updatedLabel": "Friday 1 January 2027, 13:55",
+  "updated": "2027-01-02T14:05:00+01:00",
+  "updatedLabel": "Saturday 2 January 2027, 14:05",
   "spotOz": 3443.21,
   "spotNote": "Reference derived from the price and premium published by StoneX Bullion for the Valcambi 1 oz bar.",
   "dealers": {
@@ -31,7 +31,7 @@
         {
           "dealer": "ciode",
           "item": "Krugerrand, various years",
-          "price": 3470.83,
+          "price": 3470.87,
           "note": "\"From\" price",
           "url": "https://ciode.es/comprar/monedas-de-oro/1-onza-oro/"
         },
@@ -43,18 +43,18 @@
           "url": "https://www.goldavenue.com/es/comprar/oro/producto/1-onza-moneda-oro-fino-916-7-krugerrand-anos-mixtos"
         },
         {
-          "dealer": "stonex",
-          "item": "Krugerrand 2026",
-          "price": 3526.0,
-          "note": "Price not updated today",
-          "url": "https://stonexbullion.com/es/monedas-de-oro/krugerrand/1-oz-krugerrand-oro-2026/"
-        },
-        {
           "dealer": "degussa",
           "item": "Krugerrand, various years",
           "price": 3526.9,
           "note": "1 pm reference price",
           "url": "https://degussa.com/es-en/header_navigation/prices/reference-prices/"
+        },
+        {
+          "dealer": "stonex",
+          "item": "Krugerrand 2026",
+          "price": 3563.21,
+          "note": "Sold out when checked",
+          "url": "https://stonexbullion.com/es/monedas-de-oro/krugerrand/1-oz-krugerrand-oro-2026/"
         }
       ]
     },
@@ -67,7 +67,7 @@
         {
           "dealer": "ciode",
           "item": "SEMPSA 1 oz 999.9",
-          "price": 3493.72,
+          "price": 3493.75,
           "note": "\"From\" price",
           "url": "https://ciode.es/comprar/lingotes-de-oro/"
         },
@@ -103,7 +103,7 @@
         {
           "dealer": "ciode",
           "item": "SEMPSA 100 g",
-          "price": 11148.77,
+          "price": 11148.88,
           "note": "\"From\" price",
           "url": "https://ciode.es/comprar/lingotes-de-oro/"
         },
